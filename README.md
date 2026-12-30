@@ -1,32 +1,26 @@
 # Mixcheck
 
-A PM sees activation jump from 40% to 60% after an onboarding change. Would I roll it out to everyone?
+Mixcheck separates changes in activation within signup groups from changes in who signed up. It runs locally in a browser and exports a short report with the input counts.
 
-I’d wait. In this example, invited teammates made up 70% of the new cohort, up from 20%. They already had someone to work with. Even with that advantage, fewer people in **both** groups created their first project within seven days.
+## Why the headline can mislead
+
+In this synthetic example, activation means creating a first project within seven days.
 
 | Signup route | Before | After | Change |
 | --- | ---: | ---: | ---: |
-| Invited | 160 / 200 (80%) | 525 / 700 (75%) | −5 pp |
-| Self-serve | 240 / 800 (30%) | 75 / 300 (25%) | −5 pp |
-| Overall | 400 / 1,000 (40%) | 600 / 1,000 (60%) | +20 pp |
+| Invited teammates | 160 / 200 | 525 / 700 | 80% → 75% |
+| Self-serve | 240 / 800 | 75 / 300 | 30% → 25% |
+| Overall | 400 / 1,000 | 600 / 1,000 | 40% → 60% |
 
-These counts are synthetic. The example illustrates Simpson’s paradox.
+Invited teammates grew from 20% to 70% of signups. Using the original shares, the new activation rate is **35%**. Changes within groups account for −5 percentage points. The shift in signup mix accounts for +25 points at the new rates.
 
-## The decision
-
-At the original mix, the new rates give 0.2 × 75% + 0.8 × 25% = **35%**. That’s five points below the old rate. The change in who signed up adds 25 points at the new rates, taking us to 60%. Changing the order of these calculations would split the effects differently.
-
-I’d check whether both cohorts had seven full days to activate and whether the event definition changed. Then I’d look at the self-serve funnel first. It accounts for four of the five lost points at the original mix.
-
-To test the redesign, I’d randomize workspaces within signup route, compare seven-day activation and watch support requests per 100 signups. A before-and-after comparison alone can’t tell me whether the redesign helped.
+I’d check whether both cohorts had seven full days to activate before expanding the rollout. This comparison alone cannot establish what caused the change.
 
 ## Try it
 
-[Download Mixcheck](https://github.com/krsatyam90/mixcheck/archive/refs/heads/main.zip), extract it and open `index.html`. No installation, account or network connection is needed after download.
+[Download Mixcheck](https://github.com/krsatyam90/mixcheck/archive/refs/heads/main.zip), extract it and open `index.html`. Select **Edit or import CSV**. Change the last count from 75 to 90 and run the comparison. At the original mix, activation is now 39%. Choose **Export brief** to save the report.
 
-Select **Edit or import CSV**. In the example, change the final count from 75 to 90. Run the comparison. The self-serve rate recovers to 30%, but activation at the original mix still falls one point. **Export brief** saves the calculation and input counts as plain text.
-
-Use this format for your own data.
+## CSV format
 
 ```csv
 segment,before_users,before_activated,after_users,after_activated
